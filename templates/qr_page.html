@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>باركود — علي أكبر</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f0f4f8;font-family:'Segoe UI',Tahoma,sans-serif;
+  display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem}
+.card{background:white;border-radius:20px;box-shadow:0 4px 24px rgba(15,52,96,0.12);
+  padding:2.5rem 2rem;text-align:center;max-width:320px;width:100%}
+h1{font-size:1.15rem;color:#0f3460;margin-bottom:0.2rem}
+p{font-size:0.78rem;color:#64748b;margin-bottom:1.5rem}
+.qr-box{background:#f8faff;border-radius:14px;padding:1rem;
+  border:1px solid rgba(15,52,96,0.1);margin-bottom:1.25rem;display:inline-block}
+.qr-box img{width:190px;height:190px;display:block}
+.url{font-size:0.7rem;color:#0f3460;word-break:break-all;
+  background:#f0f5ff;padding:6px 10px;border-radius:8px;margin-bottom:1.25rem}
+.btns{display:flex;gap:8px;justify-content:center}
+.btn{padding:0.55rem 1.1rem;border-radius:9px;font-size:0.82rem;font-weight:500;
+  text-decoration:none;cursor:pointer;border:none}
+.btn-blue{background:#0f3460;color:white}
+.btn-light{background:#f0f5ff;color:#0f3460;border:1px solid rgba(15,52,96,0.15)}
+.note{font-size:0.65rem;color:#94a3b8;margin-top:0.75rem}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>علي أكبر</h1>
+  <p>متخصص أمن سيبراني | مطور مواقع</p>
+  <div class="qr-box">
+    <img src="/static/qr_static.png" alt="QR">
+  </div>
+  <div class="url">{{ page_url }}</div>
+  <div class="btns">
+    <button class="btn btn-light" onclick="window.print()">طباعة</button>
+    <a class="btn btn-blue" href="/qr">تحميل</a>
+  </div>
+  <p class="note">امسح الباركود لفتح الصفحة الشخصية</p>
+</div>
+</body>
+</html>

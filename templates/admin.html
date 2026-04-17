@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080c14;color:#cdd6f4;font-family:'Segoe UI',Tahoma,sans-serif;
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem 1rem}
+.card{background:#0d1117;border:1px solid rgba(0,200,255,0.15);border-radius:18px;
+  padding:2rem;max-width:360px;width:100%;text-align:center}
+h2{font-size:1.1rem;color:#e2e8f0;margin-bottom:0.3rem}
+p{font-size:0.78rem;color:#64748b;margin-bottom:1.5rem}
+.msg{font-size:0.82rem;padding:8px;border-radius:8px;margin-bottom:1rem;
+  background:rgba(0,200,255,0.08);color:rgba(0,200,255,0.9);border:1px solid rgba(0,200,255,0.15)}
+input[type=password],input[type=file]{
+  width:100%;padding:0.65rem 0.9rem;border-radius:10px;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(0,200,255,0.15);
+  color:#cdd6f4;font-size:0.88rem;margin-bottom:0.75rem;outline:none;
+}
+input[type=file]{cursor:pointer;padding:0.5rem}
+button{
+  width:100%;padding:0.7rem;border-radius:10px;
+  background:#0f3460;border:1px solid rgba(0,200,255,0.3);
+  color:#7dd3fc;font-size:0.9rem;font-weight:600;cursor:pointer;
+  transition:all 0.2s;margin-bottom:0.5rem;
+}
+button:hover{background:#1a4a80}
+.btn-logout{background:rgba(255,50,50,0.08);border-color:rgba(255,50,50,0.2);color:#f87171}
+.btn-logout:hover{background:rgba(255,50,50,0.15)}
+.current-photo{width:80px;height:80px;border-radius:50%;object-fit:cover;
+  border:2px solid rgba(0,200,255,0.3);margin:0 auto 1rem;display:block}
+.back{display:block;margin-top:1rem;font-size:0.72rem;color:#334155;text-decoration:none}
+.back:hover{color:rgba(0,200,255,0.5)}
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>🔐 لوحة التحكم</h2>
+  <p>تغيير الصورة الشخصية</p>
+
+  {% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
+
+  {% if admin %}
+    {% if photo %}
+      <img class="current-photo" src="{{ photo }}" alt="الصورة الحالية">
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="action" value="upload">
+      <input type="file" name="photo" accept="image/*" required>
+      <button type="submit">رفع الصورة الجديدة</button>
+    </form>
+
+    <form method="POST">
+      <input type="hidden" name="action" value="logout">
+      <button class="btn-logout" type="submit">تسجيل الخروج</button>
+    </form>
+  {% else %}
+    <form method="POST">
+      <input type="hidden" name="action" value="login">
+      <input type="password" name="password" placeholder="كلمة المرور" required>
+      <button type="submit">دخول</button>
+    </form>
+  {% endif %}
+
+  <a class="back" href="/">← العودة للصفحة الرئيسية</a>
+</div>
+</body>
+</html>
